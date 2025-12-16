@@ -12,7 +12,7 @@ const ErrorPage = () => {
         <Text>
           {isRouteErrorResponse(error)
             ? "Invalid page"
-            : "An unexpected error has occured!"}
+            : "An unexpected error has occurred!"}
         </Text>
       </Box>
     </>

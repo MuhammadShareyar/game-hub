@@ -12,8 +12,8 @@ interface Props {
 const GameCard = ({ game }: Props) => {
   return (
     <Card>
-      <Link to={`games/${game.slug}`}>
-        <Image src={optimizedImageUrl(game.background_image)} />
+      <Link to={`/games/${game.slug}`}>
+        <Image src={optimizedImageUrl(game.background_image)} alt={game.name} />
         <CardBody>
           <HStack justifyContent={"space-between"} marginBottom={2}>
             <PlatformIconsList

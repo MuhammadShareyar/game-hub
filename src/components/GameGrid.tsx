@@ -1,10 +1,10 @@
-import { SimpleGrid, Spinner } from "@chakra-ui/react";
+import { SimpleGrid, Spinner, Box, Text } from "@chakra-ui/react";
 import React from "react";
 import InfiniteScroll from "react-infinite-scroll-component";
 import useGames from "../hooks/useGames";
 import GameCard from "./GameCard";
 import GameCardContainer from "./GameCardContainer";
-import GameCardSekelon from "./GameCardSekelon";
+import GameCardSkeleton from "./GameCardSkeleton";
 
 const GameGrid = () => {
 
@@ -21,6 +21,14 @@ const GameGrid = () => {
   const fetchedGames =
     data?.pages.reduce((total, page) => total + page.results.length, 0) || 0;
 
+  if (error) {
+    return (
+      <Box padding={5}>
+        <Text color="red.500">Failed to load games. Please try again later.</Text>
+      </Box>
+    );
+  }
+
   return (
     <InfiniteScroll
       dataLength={fetchedGames}
@@ -36,7 +44,7 @@ const GameGrid = () => {
         {isLoading &&
           skeletonGames.map((skeleton) => (
             <GameCardContainer key={skeleton}>
-              <GameCardSekelon />
+              <GameCardSkeleton />
             </GameCardContainer>
           ))}
         {data?.pages.map((page, index) => (

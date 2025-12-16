@@ -9,7 +9,7 @@ export interface GameQuery {
 
 interface GameQueryStore {
   gameQuery: GameQuery;
-  setGenre: (genreIdid: number) => void;
+  setGenre: (genreId: number) => void;
   setPlatform: (platformId: number) => void;
   setSortOrder: (sortOrder: string) => void;
   setSearchText: (searchText: string) => void;
